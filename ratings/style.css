@@ -33,19 +33,22 @@ body {
 
 table {
     border-spacing: 5px;
-    font-size: normal;
+    --s: 80%; /* saturation */
 }
 
-table thead tr th {
+th, td {
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+thead th {
     font-weight: 600;
     font-size: 120%;
-    text-align: center;
-
-    border-radius: 10px;
-    padding: 10px;
 }
 
-thead tr th:nth-child(n + 2) {
+/* Emoji headers get an outline in the page background color */
+thead th:nth-child(n + 2) {
     font-size: 200%;
     line-height: 1;
     font-weight: 400;
@@ -57,30 +60,12 @@ thead tr th:nth-child(n + 2) {
         1.4px -1.4px 0 whitesmoke, -1.4px -1.4px 0 whitesmoke;
 }
 
-table tbody tr th {
+tbody th {
     font-weight: normal;
-
-    border-radius: 10px;
-    padding: 10px;
 }
 
-td {
-    border-radius: 10px;
-    padding: 10px;
-    text-align: center;
-}
-
-/* Per-column colors: hue, saturation, lightness (same as the script) */
-table {
-    --s: 80%;
-    --l-header: 60%;   /* LIGHTNESS */
-    --l-odd: 80%;      /* spoke color: 0.6 + (1 - 0.6) * 0.5 */
-    --l-even: 88%;     /* an even lighter step for alternating rows */
-}
-
-/* Column order: 1 = row label, 2 = ⭐, 3 = 🔪, 4 = 🌶️, 5 = 💕, 6 = 😭, 7 = 😂, 8 = 👻 */
-tr > :nth-child(1),
-tr > :nth-child(2) { --s: 0%; }          /* neutral grey */
+/* Column hues: 1 = label, 2 = ⭐ (both grey), 3–8 = 🔪 🌶️ 💕 😭 😂 👻 */
+tr > :nth-child(-n + 2) { --s: 0%; }
 tr > :nth-child(3) { --h: 30; }
 tr > :nth-child(4) { --h: 330; }
 tr > :nth-child(5) { --h: 270; }
@@ -88,12 +73,6 @@ tr > :nth-child(6) { --h: 210; }
 tr > :nth-child(7) { --h: 150; }
 tr > :nth-child(8) { --h: 90; }
 
-thead tr th {
-    background-color: hsl(var(--h, 0) var(--s) var(--l-header));
-}
-tbody tr:nth-child(odd) > * {
-    background-color: hsl(var(--h, 0) var(--s) var(--l-odd));
-}
-tbody tr:nth-child(even) > * {
-    background-color: hsl(var(--h, 0) var(--s) var(--l-even));
-}
+thead th                    { background: hsl(var(--h, 0) var(--s) 60%); }
+tbody tr:nth-child(odd) > * { background: hsl(var(--h, 0) var(--s) 80%); }
+tbody tr:nth-child(even) > *{ background: hsl(var(--h, 0) var(--s) 88%); }
