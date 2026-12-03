@@ -1,0 +1,99 @@
+@font-face {
+    font-family: "Lexend";
+    src:
+        local("Lexend"),
+        url("Lexend.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: "Lexend", sans-serif;
+
+    justify-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    background-color: whitesmoke;
+}
+
+#body {
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    width: 100%;
+    max-width: max(100vh, 600px);
+}
+
+table {
+    border-spacing: 5px;
+    font-size: normal;
+}
+
+table thead tr th {
+    font-weight: 600;
+    font-size: 120%;
+    text-align: center;
+
+    border-radius: 10px;
+    padding: 10px;
+}
+
+thead tr th:nth-child(n + 2) {
+    font-size: 200%;
+    line-height: 1;
+    font-weight: 400;
+    font-variant-emoji: emoji;
+
+    text-shadow:
+        2px 0 0 whitesmoke, -2px 0 0 whitesmoke, 0 2px 0 whitesmoke, 0 -2px 0 whitesmoke,
+        1.4px 1.4px 0 whitesmoke, -1.4px 1.4px 0 whitesmoke,
+        1.4px -1.4px 0 whitesmoke, -1.4px -1.4px 0 whitesmoke;
+}
+
+table tbody tr th {
+    font-weight: normal;
+
+    border-radius: 10px;
+    padding: 10px;
+}
+
+td {
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Per-column colors: hue, saturation, lightness (same as the script) */
+table {
+    --s: 80%;
+    --l-header: 60%;   /* LIGHTNESS */
+    --l-odd: 80%;      /* spoke color: 0.6 + (1 - 0.6) * 0.5 */
+    --l-even: 88%;     /* an even lighter step for alternating rows */
+}
+
+/* Column order: 1 = row label, 2 = ⭐, 3 = 🔪, 4 = 🌶️, 5 = 💕, 6 = 😭, 7 = 😂, 8 = 👻 */
+tr > :nth-child(1),
+tr > :nth-child(2) { --s: 0%; }          /* neutral grey */
+tr > :nth-child(3) { --h: 30; }
+tr > :nth-child(4) { --h: 330; }
+tr > :nth-child(5) { --h: 270; }
+tr > :nth-child(6) { --h: 210; }
+tr > :nth-child(7) { --h: 150; }
+tr > :nth-child(8) { --h: 90; }
+
+thead tr th {
+    background-color: hsl(var(--h, 0) var(--s) var(--l-header));
+}
+tbody tr:nth-child(odd) > * {
+    background-color: hsl(var(--h, 0) var(--s) var(--l-odd));
+}
+tbody tr:nth-child(even) > * {
+    background-color: hsl(var(--h, 0) var(--s) var(--l-even));
+}
