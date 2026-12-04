@@ -2,7 +2,7 @@
     font-family: "Lexend";
     src:
         local("Lexend"),
-        url("Lexend.ttf") format("truetype");
+        url("../Lexend.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
 }
@@ -22,17 +22,19 @@ body {
     margin: 0;
     padding: 0;
 
-    display: flex;
+    /* display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: wrap; */
     justify-content: center;
 
-    width: 100%;
-    max-width: max(100vh, 600px);
+    /* width: 100%; */
+    max-width: min(100vh, 100vw);
+    overflow-x: auto;
 }
 
 table {
     border-spacing: 5px;
+
     --s: 80%; /* saturation */
 }
 
@@ -45,6 +47,10 @@ th, td {
 thead th {
     font-weight: 600;
     font-size: 120%;
+}
+
+tbody tr:first-child th {
+    writing-mode: sideways-lr;
 }
 
 /* Emoji headers get an outline in the page background color */
